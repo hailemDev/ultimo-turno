@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#10110e" />
+  <title>Último turno — Centro Comercial Las Brisas</title>
+  <script type="module" crossorigin src="./assets/index-C1rKZmZM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-A0nOO3Rg.css">
+</head>
+<body>
+  <div id="game">
+    <canvas id="world"></canvas>
+    <div id="grain"></div>
+    <div id="vignette"></div>
+    <div id="flash-overlay"></div>
+    <div id="crosshair"><i></i><b></b></div>
+
+    <section id="hud" class="hidden">
+      <header class="hud-top">
+        <div class="brand"><span class="brand-mark">LT</span><div><b>LAS BRISAS</b><small>SEGURIDAD · TURNO 03</small></div></div>
+        <div class="time-block"><span id="clock">02:13 AM</span><small>7 DIC 2026</small></div>
+      </header>
+      <div class="mission-card">
+        <div class="eyebrow">PROTOCOLO DE CIERRE</div>
+        <div id="objective">Restablece la energía <strong>0 / 3</strong></div>
+        <div class="objective-sub" id="objective-sub">Localiza los tableros eléctricos.</div>
+      </div>
+      <div class="status-line"><span class="status-dot"></span><span id="status-text">SEÑAL DE RADIO: ESTABLE</span></div>
+      <div class="bottom-left">
+        <canvas id="map" width="190" height="140" aria-label="Mapa del centro comercial"></canvas>
+        <div class="map-label">PLANO DE SEGURIDAD <span id="floor-label">NIVEL 1</span></div>
+      </div>
+      <div class="bottom-center"><div id="prompt"></div><div class="controls-hint">WASD MOVER <i>·</i> SHIFT CORRER <i>·</i> C AGACHAR <i>·</i> F LINTERNA <i>·</i> Q CÁMARA <i>·</i> E USAR</div></div>
+      <div class="bottom-right">
+        <div class="battery-shell"><div id="battery-fill"></div></div>
+        <div class="battery-text">LINTERNA <span id="battery-label">100%</span></div>
+      </div>
+      <div id="alert">NO ESTÁS SOLO</div>
+      <div id="touch-controls" aria-label="Controles táctiles">
+        <div id="move-pad" aria-label="Mover" role="presentation"><i></i><span>MOVER</span></div>
+        <div class="touch-look">desliza para mirar</div>
+        <div class="touch-buttons">
+          <button type="button" data-act="crouch" aria-pressed="false">Agachar</button><button type="button" data-act="run">Correr</button>
+          <button type="button" data-act="light">Linterna</button><button type="button" data-act="photo">Foto</button>
+          <button type="button" data-act="use">Usar</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="photo-frame" class="photo-hidden">
+      <div class="photo-top"><span>LAS BRISAS · 02:13</span><b>FOTO INSTANTÁNEA</b></div>
+      <canvas id="photo-canvas" width="480" height="270"></canvas>
+      <div class="photo-bottom"><span id="photo-caption">La imagen parece normal.</span><span>CÁMARA DE SEGURIDAD</span></div>
+    </div>
+
+    <div id="start-screen" class="screen-panel">
+      <div class="screen-grain"></div>
+      <div class="start-content">
+        <div class="game-kicker"><span></span> ARCHIVO DE INCIDENTE 07-B</div>
+        <h1>ÚLTIMO<br/><em>TURNO</em></h1>
+        <p class="subtitle">CENTRO COMERCIAL LAS BRISAS</p>
+        <div class="story-copy">El sistema eléctrico falló poco antes del cierre. Los tres tableros están en el patio de comidas, el cine y el arcade de la planta alta. Reinícialos para abrir la salida de servicio.<br/><br/>La radio dice que estás solo. <strong>No le creas.</strong></div>
+        <button id="start-button">ENTRAR AL CENTRO COMERCIAL <span>→</span></button>
+        <div class="start-note">HORROR EN PRIMERA PERSONA · USA AUDÍFONOS</div>
+      </div>
+      <div class="start-footer"><span>LAS BRISAS · 1998</span><span>LA NOCHE NO TERMINA A LAS 6</span></div>
+    </div>
+
+    <div id="end-screen" class="screen-panel hidden">
+      <div class="screen-grain"></div>
+      <div class="start-content end-content">
+        <div class="game-kicker"><span></span> INFORME DE SEGURIDAD</div>
+        <h1 id="end-title">TE<br/><em>ENCONTRÓ</em></h1>
+        <p id="end-copy" class="subtitle">EL TURNO NO TERMINÓ.</p>
+        <button id="restart-button">VOLVER A INTENTAR <span>↻</span></button>
+        <div class="start-note">LAS BRISAS · INCIDENTE SIN RESOLVER</div>
+      </div>
+    </div>
+
+    <div id="loading" class="loading-screen"><div class="loading-mark">LT</div><span>ENCENDIENDO LAS LUCES...</span></div>
+  </div>
+</body>
+</html>
